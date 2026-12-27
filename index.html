@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5. Sınıf Fen Bilimleri - Hücre ve Organelleri İnteraktif Test</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --border: #cbd5e1;
+    --ok-bg: #dcfce7;
+    --ok-border: #16a34a;
+    --ok-text: #14532d;
+    --err-bg: #fee2e2;
+    --err-border: #dc2626;
+    --err-text: #7f1d1d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 16px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  h1 {
+    font-size: 1.45rem;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+  .test-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.1s;
+  }
+  .test-box:hover {
+    border-color: var(--primary);
+  }
+  .test-box h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .test-box p {
+    font-size: 0.98rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .time-select {
+    margin: 16px 0 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  select {
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 2px solid var(--border);
+  }
+  .btn-outline:hover {
+    background: #f1f5f9;
+  }
+  .btn-danger {
+    background: #dc2626;
+  }
+  .btn-danger:hover {
+    background: #b91c1c;
+  }
+  .top-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    background: #0f172a;
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.2);
+  }
+  .badge {
+    background: #1e293b;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .timer-box {
+    background: #facc15;
+    color: #0f172a;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+  }
+  .timer-low {
+    background: #ef4444;
+    color: #fff;
+  }
+  .q-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .q-type {
+    background: #eff6ff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #bfdbfe;
+  }
+  .q-text {
+    font-size: 1.18rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-letter {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+  .opt-correct {
+    background: var(--ok-bg) !important;
+    border-color: var(--ok-border) !important;
+    color: var(--ok-text) !important;
+  }
+  .opt-correct .opt-letter {
+    background: var(--ok-border);
+    color: #fff;
+  }
+  .opt-wrong {
+    background: var(--err-bg) !important;
+    border-color: var(--err-border) !important;
+    color: var(--err-text) !important;
+  }
+  .opt-wrong .opt-letter {
+    background: var(--err-border);
+    color: #fff;
+  }
+  .exp-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 1.02rem;
+    font-weight: 500;
+    display: none;
+  }
+  .exp-ok {
+    background: var(--ok-bg);
+    border: 1.5px solid var(--ok-border);
+    color: var(--ok-text);
+  }
+  .exp-err {
+    background: var(--err-bg);
+    border: 1.5px solid var(--err-border);
+    color: var(--err-text);
+  }
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .q-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin: 16px 0;
+  }
+  .dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .dot.active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(29,78,216,0.25);
+  }
+  .dot.done-ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+  .dot.done-err {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err-text);
+  }
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .stat-card {
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid var(--border);
+  }
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 800;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ANA MENÜ -->
+  <div id="menu-screen" class="header-card">
+    <h1>5. Sınıf Fen Bilimleri – Hücre ve Organelleri</h1>
+    <p class="subtitle">Mantık, Muhakeme, Deney Analizi ve Görsel Yorumlama İnteraktif Testi</p>
+
+    <div class="time-select">
+      <label for="duration-select">Süre Seçimi:</label>
+      <select id="duration-select">
+        <option value="15">15 Dakika</option>
+        <option value="20" selected>20 Dakika</option>
+        <option value="25">25 Dakika</option>
+        <option value="30">30 Dakika</option>
+      </select>
+    </div>
+
+    <div class="menu-grid">
+      <div class="test-box">
+        <h2>Test 1</h2>
+        <p><strong>1 – 20. Sorular</strong> (20 Soru)<br>Anında geri bildirim ve kısa çözümlü</p>
+        <button class="btn" onclick="startTest(1)">Test 1'i Başlat</button>
+      </div>
+      <div class="test-box">
+        <h2>Test 2</h2>
+        <p><strong>21 – 40. Sorular</strong> (20 Soru)<br>Anında geri bildirim ve kısa çözümlü</p>
+        <button class="btn" onclick="startTest(2)">Test 2'yi Başlat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINAV EKRANI -->
+  <div id="quiz-screen" class="hidden">
+    <div class="top-bar">
+      <span class="badge" id="test-title">Test 1</span>
+      <span class="badge" id="progress-text">Soru: 1 / 20</span>
+      <span class="timer-box" id="timer-display">20:00</span>
+      <button class="btn btn-danger" style="padding:6px 14px;font-size:0.95rem;" onclick="finishTest(false)">Testi Bitir</button>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span id="q-number">Soru 1</span>
+        <span class="q-type" id="q-type">Mantık</span>
+      </div>
+      <div id="q-visual"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="exp-box" id="exp-box"></div>
+
+      <div class="nav-bar">
+        <button class="btn btn-outline" id="prev-btn" onclick="changeQuestion(-1)">← Önceki</button>
+        <button class="btn" id="next-btn" onclick="changeQuestion(1)">Sonraki →</button>
+      </div>
+    </div>
+
+    <div class="q-dots" id="q-dots"></div>
+  </div>
+
+  <!-- SONUÇ EKRANI -->
+  <div id="result-screen" class="header-card hidden">
+    <h1 id="result-title">Test Tamamlandı!</h1>
+    <p class="subtitle" id="result-subtitle"></p>
+
+    <div class="result-grid">
+      <div class="stat-card" style="background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text);">
+        <div class="stat-num" id="stat-correct">0</div>
+        <div>Doğru</div>
+      </div>
+      <div class="stat-card" style="background:var(--err-bg);border-color:var(--err-border);color:var(--err-text);">
+        <div class="stat-num" id="stat-wrong">0</div>
+        <div>Yanlış</div>
+      </div>
+      <div class="stat-card" style="background:#f1f5f9;">
+        <div class="stat-num" id="stat-empty">0</div>
+        <div>Boş</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn" onclick="reviewTest()">Soruları İncele</button>
+      <button class="btn btn-outline" id="other-test-btn" onclick="switchOtherTest()">Diğer Teste Geç</button>
+      <button class="btn btn-outline" onclick="goMenu()">Ana Menüye Dön</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ALL_QUESTIONS = [{"id":1,"test":1,"type":"Mantık & Deney","q":"Bir biyolog, mikroskopta incelediği X hücresinin çevresinde sert bir hücre duvarı olduğunu görüyor ancak sitoplazmasında hiç kloroplast bulamıyor. Bu hücre aşağıdakilerden hangisine ait olabilir?","options":["Aslanın mide hücresi","Elma ağacının toprak altı kök hücresi","Çam ağacının yeşil iğne yaprağı","İnsanın ağız içi epitel hücresi"],"ans":1,"exp":"Bitki hücrelerinde hücre duvarı bulunur; ancak ışık almayan toprak altı kök hücrelerinde fotosentez yapılmadığı için kloroplast bulunmaz."},{"id":2,"test":1,"type":"Analoji","q":"Bir fabrikadaki birimler hücre organellerine benzetiliyor: 'Enerji Santrali → Mitokondri', 'Paketleme Servisi → Golgi Cisimciği', 'Taşıma Bantları → Endoplazmik Retikulum'. Buna göre 'Atık ve Fazla Malzeme Deposu' hangi organele karşılık gelir?","options":["Ribozom","Koful","Sentrozom","Çekirdek"],"ans":1,"exp":"Koful, hücre içinde fazla besin, su ve atık maddelerin depolandığı keseciktir."},{"id":3,"test":1,"type":"Çıkarım","q":"Gelişmiş yapılı bir hücrede Sentrozom organelinin aktif olarak görev yaptığı gözlemlenmiştir. Bu hücreyle ilgili aşağıdakilerden hangisi kesinlikle yanlıştır?","options":["Mitokondri ile enerji üretir.","Kloroplast ile fotosentez yapar.","Ribozom ile protein sentezler.","Hücre zarı ile madde alışverişi yapar."],"ans":1,"exp":"Gelişmiş bitki hücrelerinde sentrozom bulunmaz; sentrozom hayvan hücrelerine özgüdür ve hayvan hücreleri kloroplast taşımadığı için fotosentez yapamaz."},{"id":4,"test":1,"type":"Grafik Yorumu","svg":"<svg viewBox=\"0 0 260 130\" style=\"max-width:260px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;\"><line x1=\"45\" y1=\"15\" x2=\"45\" y2=\"100\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"45\" y1=\"100\" x2=\"235\" y2=\"100\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"20\" y=\"60\" font-size=\"11\" fill=\"#1e293b\" transform=\"rotate(-90 20,60)\" text-anchor=\"middle\" font-weight=\"bold\">Golgi Sayısı</text><rect x=\"70\" y=\"25\" width=\"30\" height=\"75\" fill=\"#1d4ed8\"/><text x=\"85\" y=\"116\" font-size=\"12\" fill=\"#1e293b\" text-anchor=\"middle\" font-weight=\"bold\">K</text><rect x=\"130\" y=\"55\" width=\"30\" height=\"45\" fill=\"#15803d\"/><text x=\"145\" y=\"116\" font-size=\"12\" fill=\"#1e293b\" text-anchor=\"middle\" font-weight=\"bold\">L</text><rect x=\"190\" y=\"80\" width=\"30\" height=\"20\" fill=\"#ea580c\"/><text x=\"205\" y=\"116\" font-size=\"12\" fill=\"#1e293b\" text-anchor=\"middle\" font-weight=\"bold\">M</text></svg>","q":"Grafikte aynı canlıya ait K, L ve M hücrelerindeki Golgi cisimciği sayıları verilmiştir. Buna göre tükürük veya gözyaşı gibi salgı üretme kapasitesi en yüksek olan hücre hangisidir?","options":["K hücresi","L hücresi","M hücresi","Üçü de eşit salgı üretir."],"ans":0,"exp":"Golgi cisimciği salgı üretiminden ve paketlenmesinden sorumludur. Grafikte Golgi sayısı en fazla olan K hücresinin salgı kapasitesi en yüksektir."},{"id":5,"test":1,"type":"Mantık","q":"Üç arkadaş tuttukları organellerle ilgili ipuçları veriyor: Efe: 'Hem bakteride hem de insanda bulunurum.' Zeynep: 'Sadece bitki hücrelerinde besin üretirim.' Mert: 'Hücre içi sindirimden sorumluyum.' Buna göre Efe, Zeynep ve Mert'in tuttuğu organeller sırasıyla hangisidir?","options":["Ribozom - Kloroplast - Lizozom","Mitokondri - Koful - Ribozom","Kloroplast - Sentrozom - Golgi","Ribozom - Mitokondri - Koful"],"ans":0,"exp":"Tüm canlılarda ortak olan ribozomdur (Efe), bitkiye besin üreten kloroplasttır (Zeynep), hücre içi sindirim yapan lizozomdur (Mert)."},{"id":6,"test":1,"type":"Deney Analizi","q":"Bir deneyde amipin çekirdeği özel bir mikro-iğne ile çıkarılıyor. Birkaç gün sonra amipin büyüyemediği, bölünemediği ve öldüğü gözleniyor. Bu deney bize çekirdeğin hangi görevini kanıtlar?","options":["Hücreye sertlik verdiğini","Hücrenin yönetim ve yaşam merkezi olduğunu","Güneş ışığını soğurduğunu","Atık maddeleri depoladığını"],"ans":1,"exp":"Çekirdek çıkarıldığında yaşamsal faaliyetlerin durması ve hücrenin ölmesi, çekirdeğin yönetim ve kontrol merkezi olduğunu kanıtlar."},{"id":7,"test":1,"type":"Karşılaştırma","q":"Bitki hücrelerinde hücre zarı esnek olmasına rağmen hücre dışarı doğru yalancı ayak oluşturarak şekil değiştiremez ve büyük besinleri yutamaz. Bunun temel nedeni nedir?","options":["Bitki hücrelerinde sitoplazma olmaması","Hücre zarının dışında sert ve cansız hücre duvarının bulunması","Kofullarının çok küçük olması","Mitokondrilerinin çalışmaması"],"ans":1,"exp":"Bitki hücrelerinde hücre zarının dışında yer alan sert ve cansız hücre duvarı (çeperi), hücrenin esneyip şekil değiştirmesini engeller."},{"id":8,"test":1,"type":"Görsel Mantık","svg":"<svg viewBox=\"0 0 300 95\" style=\"max-width:300px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;\"><rect x=\"15\" y=\"20\" width=\"105\" height=\"55\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"67\" y=\"43\" font-size=\"12\" fill=\"#14532d\" text-anchor=\"middle\" font-weight=\"bold\">Kloroplast</text><text x=\"67\" y=\"60\" font-size=\"10\" fill=\"#166534\" text-anchor=\"middle\">(Besin + O2)</text><text x=\"150\" y=\"53\" font-size=\"22\" fill=\"#334155\" text-anchor=\"middle\" font-weight=\"bold\">⇄</text><rect x=\"180\" y=\"20\" width=\"105\" height=\"55\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"232\" y=\"43\" font-size=\"13\" fill=\"#7f1d1d\" text-anchor=\"middle\" font-weight=\"bold\">[ ? ]</text><text x=\"232\" y=\"60\" font-size=\"10\" fill=\"#991b1b\" text-anchor=\"middle\">(Enerji Üretimi)</text></svg>","q":"Yukarıdaki döngü şemasında kloroplastın ürettiği besin ve oksijeni kullanarak hücreye enerji sağlayan '?' organeli hangisidir?","options":["Mitokondri","Lizozom","Sentrozom","Golgi cisimciği"],"ans":0,"exp":"Mitokondri, besin ve oksijeni kullanarak hücrenin ihtiyaç duyduğu enerjiyi üretir."},{"id":9,"test":1,"type":"Mantık","q":"Aşağıdaki önermelerden hangisi yeryüzündeki tüm canlı hücreler için istisnasız olarak doğrudur?","options":["Her hücrede zarla çevrili bir çekirdek vardır.","Her hücrede sitoplazma ve ribozom bulunur.","Her hücre oksijenli solunum için mitokondri taşır.","Her hücrenin dışında selüloz yapılı hücre duvarı vardır."],"ans":1,"exp":"Bakteriler gibi ilkel hücrelerde çekirdek zarı ve mitokondri bulunmaz; ancak tüm canlı hücrelerde sitoplazma ve protein sentezi için ribozom ortaktır."},{"id":10,"test":1,"type":"Sıralama Mantığı","q":"Bir hücrede üretilen enzimin (protein yapılı salgı) hücre dışına atılması sürecinde görev alan yapılar hangi mantıksal sırayla çalışır?","options":["Ribozom → Endoplazmik Retikulum → Golgi Cisimciği → Hücre Zarı","Golgi Cisimciği → Ribozom → Çekirdek → Koful","Mitokondri → Lizozom → Sentrozom → Hücre Duvarı","Koful → Endoplazmik Retikulum → Ribozom → Çekirdek"],"ans":0,"exp":"Protein ribozomda üretilir, endoplazmik retikulum ile taşınır, golgi cisimciğinde paketlenir ve hücre zarından dışarı gönderilir."},{"id":11,"test":1,"type":"Analoji","q":"Bir okulda; 'Okul Müdürü → Çekirdek', 'Okul Bahçe Duvarı → Hücre Duvarı', 'Okul Danışma/Güvenlik Kapısı → Hücre Zarı' olarak eşleştirilmiştir. Bu okulda 'Okul Kantini (Yemek Üretimi)' hangi organele benzetilebilir?","options":["Kloroplast","Lizozom","Sentrozom","Endoplazmik retikulum"],"ans":0,"exp":"Hücrede besin (yemek) üretimi gerçekleştiren organel kloroplasttır."},{"id":12,"test":1,"type":"Venn Şeması","svg":"<svg viewBox=\"0 0 260 120\" style=\"max-width:260px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;\"><circle cx=\"100\" cy=\"60\" r=\"45\" fill=\"rgba(59,130,246,0.2)\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"60\" r=\"45\" fill=\"rgba(34,197,94,0.2)\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"78\" y=\"64\" font-size=\"11\" fill=\"#1e3a8a\" text-anchor=\"middle\" font-weight=\"bold\">Hayvan</text><text x=\"182\" y=\"64\" font-size=\"11\" fill=\"#14532d\" text-anchor=\"middle\" font-weight=\"bold\">Bitki</text><text x=\"130\" y=\"65\" font-size=\"16\" fill=\"#0f172a\" text-anchor=\"middle\" font-weight=\"bold\">▲</text></svg>","q":"Venn şemasında ▲ ile gösterilen ortak bölgeye aşağıdakilerden hangisi yazılamaz?","options":["Koful bulundurma","Mitokondri bulundurma","Hücre çeperi bulundurma","Ribozom bulundurma"],"ans":2,"exp":"Hücre çeperi (duvarı) bitki hücrelerinde bulunur ancak hayvan hücrelerinde bulunmaz; bu yüzden ortak bölgeye yazılamaz."},{"id":13,"test":1,"type":"Mantık","q":"Kurbağa larvası (iribaş) ergin kurbağaya dönüşürken kuyruğu zamanla kısalır ve kaybolur. Kuyruk hücrelerinin kendi kendini sindirerek yok olmasını sağlayan organel hangisidir?","options":["Lizozom","Kloroplast","Ribozom","Koful"],"ans":0,"exp":"Hücre içi sindirimden ve yaşlanmış/işlevi bitmiş yapıların parçalanmasından lizozom sorumludur."},{"id":14,"test":1,"type":"Deney Analizi","q":"Tamamen karanlık bir odaya konulan saksı bitkisinin yaprak hücrelerinde gün boyu kloroplast faaliyeti durmuştur. Ancak bitki canlılığını korumaya devam etmektedir. Bu durumun temel sebebi nedir?","options":["Mitokondrinin depolanmış besinleri kullanarak enerji üretmeye devam etmesi","Sentrozomun hücreyi bölerek çoğaltması","Hücre duvarının güneş ışığı üretmesi","Lizozomun fotosentez yapması"],"ans":0,"exp":"Işık olmadığında fotosentez durur ancak mitokondri gece-gündüz demeden depolanmış besinleri parçalayarak enerji üretmeye devam eder."},{"id":15,"test":1,"type":"Çıkarım","q":"Aynı türe ait sağlıklı iki insanın vücut hücreleri karşılaştırıldığında aşağıdaki yapılardan hangisinin her iki bireyde de sayıca kesinlikle aynı olduğu bilinir?","options":["Mitokondri sayısı","Kromozom sayısı","Koful sayısı","Ribozom sayısı"],"ans":1,"exp":"Aynı türe ait sağlıklı bireylerin vücut hücrelerindeki kromozom sayısı sabittir (insanda 46 kromozom). Organel sayıları ise hücrenin görevine göre değişebilir."},{"id":16,"test":1,"type":"Tablo Yorumu","svg":"<table style=\"width:100%;max-width:320px;margin:10px auto;border-collapse:collapse;font-size:14px;text-align:center;background:#fff;\"><thead><tr style=\"background:#e2e8f0;color:#0f172a;\"><th style=\"border:1px solid #94a3b8;padding:6px;\">Hücre</th><th style=\"border:1px solid #94a3b8;padding:6px;\">Koful</th><th style=\"border:1px solid #94a3b8;padding:6px;\">Sentrozom</th></tr></thead><tbody><tr><td style=\"border:1px solid #94a3b8;padding:6px;font-weight:bold;\">X Hücresi</td><td style=\"border:1px solid #94a3b8;padding:6px;\">Küçük ve Çok</td><td style=\"border:1px solid #94a3b8;padding:6px;\">Var</td></tr></tbody></table>","q":"Tablodaki özelliklere sahip olan X hücresi aşağıdakilerden hangisi olabilir?","options":["Papatya yaprağı hücresi","İnsan karaciğer hücresi","Soğan zarı hücresi","Çam ağacı gövde hücresi"],"ans":1,"exp":"Kofullarının küçük ve çok sayıda olması ile sentrozom bulundurması X hücresinin bir hayvan hücresi (insan karaciğer hücresi) olduğunu gösterir."},{"id":17,"test":1,"type":"Mantık","q":"Sürekli koşan bir maraton atletinin bacak kas hücreleri ile hiç hareket etmeyen bir yağ dokusu hücresi karşılaştırıldığında, kas hücresinde hangi organelin çok daha fazla olduğu görülür?","options":["Mitokondri","Kloroplast","Hücre duvarı","Büyük koful"],"ans":0,"exp":"Kas hücreleri çok fazla enerjiye ihtiyaç duyduğu için enerji santrali olan mitokondri sayısı diğer hücrelere göre çok daha fazladır."},{"id":18,"test":1,"type":"Analoji","q":"Organizasyon basamakları bir kitaplığa benzetiliyor: 'Kütüphane → Organizma', 'Kitaplık Dolabı → Sistem', 'Raf → Organ', 'Kitap → Doku'. Bu benzetmeye göre 'Kitabın Tek Bir Sayfası' neye karşılık gelir?","options":["Hücre","Çekirdek","Kromozom","Organel"],"ans":0,"exp":"Sayfalar birleşerek kitabı oluşturduğu gibi, hücreler de birleşerek dokuları oluşturur. Bu nedenle tek bir sayfa hücreye karşılık gelir."},{"id":19,"test":1,"type":"Mantık","q":"Bir hücre incelendiğinde içinde çekirdek zarı bulunmadığı, kalıtsal maddenin (DNA) sitoplazmada dağınık halde yer aldığı tespit ediliyor. Bu canlı aşağıdakilerden hangisi olabilir?","options":["Yoğurt bakterisi","Şapkalı mantar","Gül bitkisi","Bal arısı"],"ans":0,"exp":"Bakteriler gelişmemiş (ilkel) hücre yapısına sahiptir; çekirdek zarları yoktur ve DNA'ları sitoplazmada dağınık haldedir."},{"id":20,"test":1,"type":"Çıkarım","q":"Yaşlanmakta olan bir bitki hücresinde zamanla sitoplazmadaki atık maddeler biriktikçe hangi organelin hacminde belirgin bir artış gözlenir?","options":["Koful","Ribozom","Sentrozom","Çekirdekçik"],"ans":0,"exp":"Bitki hücreleri yaşlandıkça atık maddeler kofulda birikir; bu nedenle kofullar büyür ve sayıları azalır."},{"id":21,"test":2,"type":"Mantık","q":"Dört öğrenciden hangisinin söylediği ifade hem bitki hem de hayvan hücreleri için ortak bir özellik değildir?","options":["Ali: 'Hücre zarı seçici geçirgendir.'","Ayşe: 'Sitoplazmada yaşamsal olaylar gerçekleşir.'","Can: 'Çekirdek hücreyi yönetir.'","Ece: 'Kloroplast güneş ışığıyla besin üretir.'"],"ans":3,"exp":"Kloroplast sadece bitki hücrelerinde bulunur; hayvan hücrelerinde yer almadığı için ortak bir özellik değildir."},{"id":22,"test":2,"type":"Görsel Mantık","svg":"<svg viewBox=\"0 0 280 110\" style=\"max-width:280px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;\"><polygon points=\"80,15 125,35 125,75 80,95 35,75 35,35\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"3\"/><text x=\"80\" y=\"59\" font-size=\"11\" fill=\"#14532d\" text-anchor=\"middle\" font-weight=\"bold\">1. Hücre</text><circle cx=\"205\" cy=\"55\" r=\"36\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"3\"/><text x=\"205\" y=\"59\" font-size=\"11\" fill=\"#7c2d12\" text-anchor=\"middle\" font-weight=\"bold\">2. Hücre</text></svg>","q":"Şekildeki 1. ve 2. hücrelerin genel dış görünüşlerine bakılarak aşağıdaki yorumlardan hangisi yapılabilir?","options":["1. hücre yuvarlak olduğu için hayvan hücresidir.","2. hücre köşeli olduğu için bitki hücresidir.","1. hücre köşeli olduğu için hücre duvarına sahiptir.","2. hücrede kloroplast bulunması zorunludur."],"ans":2,"exp":"1. hücre köşeli bir şekle sahiptir. Hücreye köşeli ve sert görünüm kazandıran yapı hücre duvarıdır."},{"id":23,"test":2,"type":"Bilgi","q":"Hayvan hücresinde hücre bölünmesi sırasında iğ ipliklerinin oluşumunda görev alan organel hangisidir?","options":["Sentrozom","Mitokondri","Ribozom","Golgi cisimciği"],"ans":0,"exp":"Sentrozom, hayvan hücrelerinde hücre bölünmesi sırasında iğ ipliklerinin oluşumunda görev alır."},{"id":24,"test":2,"type":"Sıralama Mantığı","q":"Kalıtsal yapılar büyükten (karmaşıktan) küçüğe (basite) doğru sıralanırken hata yapılmıştır: 'DNA → Kromozom → Gen → Nükleotid'. Hatanın düzelmesi için hangi iki kavram yer değiştirmelidir?","options":["DNA ile Kromozom","Gen ile Nükleotid","DNA ile Gen","Kromozom ile Nükleotid"],"ans":0,"exp":"Büyükten küçüğe doğru sıralama 'Kromozom → DNA → Gen → Nükleotid' (KeDiGeNi) şeklindedir. DNA ile Kromozom yer değiştirmelidir."},{"id":25,"test":2,"type":"Deney Analizi","q":"Bir bitki hücresi çok tuzlu bir ortama konulduğunda su kaybederek büzülür; bu sırada hücre zarı içe doğru çekilirken en dıştaki katman şeklini bozmadan sabit kalır. Şeklini koruyan bu katman nedir?","options":["Hücre duvarı (çeperi)","Çekirdek zarı","Koful zarı","Endoplazmik retikulum"],"ans":0,"exp":"Hücre duvarı cansız ve sert bir yapı olduğu için hücre su kaybetse bile büzülmez ve sabit şeklini korur."},{"id":26,"test":2,"type":"Mantık","q":"Tek hücreli bir canlı olan öglena ile çok hücreli bir canlı olan kedi karşılaştırıldığında, aşağıdakilerden hangisi doğrudur?","options":["Öglenada doku ve organ sistemleri vardır.","Kedide hücreler arasında görev dağılımı (iş bölümü) vardır.","Öglenanın hiçbir organeli yoktur.","Kedinin tüm hücreleri aynı şekildedir."],"ans":1,"exp":"Çok hücreli canlılarda (kedi) farklı görevleri yerine getiren özelleşmiş hücreler, dokular ve sistemler arasında iş bölümü vardır."},{"id":27,"test":2,"type":"Grafik Yorumu","svg":"<svg viewBox=\"0 0 260 130\" style=\"max-width:260px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;\"><line x1=\"45\" y1=\"15\" x2=\"45\" y2=\"95\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"45\" y1=\"95\" x2=\"235\" y2=\"95\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"18\" y=\"55\" font-size=\"10\" fill=\"#1e293b\" transform=\"rotate(-90 18,55)\" text-anchor=\"middle\" font-weight=\"bold\">Ribozom Hızı</text><text x=\"140\" y=\"114\" font-size=\"10\" fill=\"#1e293b\" text-anchor=\"middle\" font-weight=\"bold\">Hücredeki Protein İhtiyacı</text><line x1=\"55\" y1=\"85\" x2=\"220\" y2=\"25\" stroke=\"#1d4ed8\" stroke-width=\"3\"/></svg>","q":"Grafiğe göre hücredeki protein ihtiyacı arttıkça ribozomun çalışma hızının artmasının nedeni nedir?","options":["Ribozomun protein sentezinden sorumlu tek organel olması","Ribozomun hücreye yeşil renk vermesi","Ribozomun atık maddeleri sindirmesi","Ribozomun hücre bölünmesini başlatması"],"ans":0,"exp":"Hücrede protein sentezi görevi sadece ribozoma aittir; bu yüzden protein ihtiyacı arttıkça ribozom daha hızlı çalışır."},{"id":28,"test":2,"type":"Mantık","q":"Kültür mantarının hücreleri mikroskopta incelendiğinde hücre duvarının bulunduğu ancak kloroplastın bulunmadığı görülüyor. Bu bulgu mantarlarla ilgili hangi sonucu doğrular?","options":["Kendi besinlerini fotosentezle üretemediklerini","Hayvanlar aleminin bir üyesi olduklarını","Güneş ışığıyla oksijen ürettiklerini","Tek hücreli bakteriler olduklarını"],"ans":0,"exp":"Kloroplast bulundurmayan canlılar fotosentez yapamaz ve kendi besinlerini üretemezler."},{"id":29,"test":2,"type":"Çıkarım","q":"Bir hücrede X organeli bozulduğunda hücre içi madde taşınması aksıyor, Y organeli bozulduğunda ise yaşlanmış organeller parçalanamıyor. X ve Y organelleri sırasıyla hangileridir?","options":["Endoplazmik retikulum - Lizozom","Mitokondri - Ribozom","Kloroplast - Koful","Golgi cisimciği - Sentrozom"],"ans":0,"exp":"Hücre içi madde iletimini endoplazmik retikulum (X), yaşlanmış organellerin sindirilmesini ise lizozom (Y) sağlar."},{"id":30,"test":2,"type":"Mantık","q":"Hücre zarı 'tam geçirgen' değil 'seçici geçirgen' bir yapıya sahiptir. Eğer hücre zarı tam geçirgen olsaydı hücrede nasıl bir sorun yaşanırdı?","options":["Zararlı ve zehirli maddeler kontrolsüzce hücre içine girerdi.","Hücre çok hızlı fotosentez yapardı.","Çekirdek sayısı iki katına çıkardı.","Hücre duvarı eriyerek kaybolurdu."],"ans":0,"exp":"Hücre zarı seçici geçirgen olduğu için faydalı maddeleri içeri alıp zararlı maddeleri engeller. Tam geçirgen olsaydı zararlı maddeler kontrolsüzce hücreye girerdi."},{"id":31,"test":2,"type":"Analoji","q":"Aşağıdaki organel - benzetme eşleştirmelerinden hangisi görev bakımından mantıksızdır?","options":["Çekirdek – Bilgisayarın işlemcisi (CPU)","Mitokondri – Cep telefonunun bataryası","Hücre zarı – Evin dış kapısı","Lizozom – Güneş paneli"],"ans":3,"exp":"Güneş paneli ışık enerjisini dönüştürdüğü için kloroplasta benzer; sindirim yapan lizozoma benzetilmesi mantıksızdır."},{"id":32,"test":2,"type":"Mantık","q":"Aşağıdaki yapılardan hangisi organizasyon basamakları bakımından diğerlerinden daha karmaşık (üst düzey) bir yapıdır?","options":["Alyuvar hücresi","Kas dokusu","Mide","Sindirim sistemi"],"ans":3,"exp":"Hücre → Doku → Organ → Sistem sıralamasına göre Sindirim sistemi en üst düzey (karmaşık) basamaktır."},{"id":33,"test":2,"type":"Deney Analizi","q":"Mikroskopta soğan zarı ve insan yanak içi hücrelerini karşılaştıran bir öğrenci, her iki hücrede de ortak olarak aşağıdakilerden hangisini gözlemleyebilir?","options":["Hücre duvarı","Çekirdek ve hücre zarı","Kloroplast","Sentrozom"],"ans":1,"exp":"Soğan zarı bitki, yanak içi hayvan hücresidir. Hücre zarı, sitoplazma ve çekirdek her iki hücrede de ortak olarak bulunur."},{"id":34,"test":2,"type":"Mantık","q":"Bir hücrede hem kloroplast hem de mitokondri bulunduğu gözleniyor. Bu gözlemden aşağıdakilerden hangisi kesin olarak çıkarılabilir?","options":["Hücre fotosentez yapabilir.","Hücre bir hayvan hücresidir.","Hücrede sentrozom bulunur.","Hücrenin hücre duvarı yoktur."],"ans":0,"exp":"Kloroplast fotosentezin gerçekleştiği organeldir. Bu nedenle kloroplast bulunan hücre fotosentez yapabilir. Mitokondri hem bitki hem hayvan hücrelerinde bulunabilir."},{"id":35,"test":2,"type":"Görsel Mantık","svg":"<svg viewBox=\"0 0 280 70\" style=\"max-width:280px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;\"><rect x=\"15\" y=\"18\" width=\"65\" height=\"34\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"47\" y=\"39\" font-size=\"11\" fill=\"#78350f\" text-anchor=\"middle\" font-weight=\"bold\">Hücre</text><text x=\"92\" y=\"39\" font-size=\"16\" fill=\"#334155\" text-anchor=\"middle\" font-weight=\"bold\">→</text><rect x=\"105\" y=\"18\" width=\"65\" height=\"34\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"137\" y=\"39\" font-size=\"11\" fill=\"#78350f\" text-anchor=\"middle\" font-weight=\"bold\">Doku</text><text x=\"182\" y=\"39\" font-size=\"16\" fill=\"#334155\" text-anchor=\"middle\" font-weight=\"bold\">→</text><rect x=\"195\" y=\"18\" width=\"65\" height=\"34\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"227\" y=\"39\" font-size=\"12\" fill=\"#7f1d1d\" text-anchor=\"middle\" font-weight=\"bold\">[ ? ]</text></svg>","q":"Şemada '?' ile gösterilen basamağa aşağıdakilerden hangisi örnek olarak verilemez?","options":["Akciğer","Yaprak","Kalp","Kan"],"ans":3,"exp":"Dokular birleşerek Organı (?) oluşturur. Akciğer, yaprak ve kalp birer organdır; ancak kan bir dokudur."},{"id":36,"test":2,"type":"Mantık","q":"Zarsız organellerden olan Ribozom ile Sentrozom karşılaştırıldığında, Ribozomun Sentrozomdan en belirgin farkı nedir?","options":["Tüm canlı hücrelerde ortak olarak bulunması","Sadece bitki hücrelerinde yer alması","Hücre bölünmesinde iğ ipliklerini üretmesi","Çift zarlı bir yapıya sahip olması"],"ans":0,"exp":"Ribozom, protein sentezinden sorumludur ve tüm canlı hücrelerde bulunur. Sentrozom ise temel okul düzeyindeki sınıflandırmada hayvan hücrelerinde gösterilir."},{"id":37,"test":2,"type":"Çıkarım","q":"Sitoplazmanın büyük bir kısmının sudan oluşması hücreye hangi temel avantajı sağlar?","options":["Organellerin askıda kalmasını ve yaşamsal tepkimelerin gerçekleşmesini","Hücrenin taş gibi sertleşmesini","Hücrenin güneş ışığı üretmesini","DNA'nın hücre dışına çıkmasını"],"ans":0,"exp":"Sitoplazmanın akışkan ve sulu yapısı organellere ortam sağlar ve yaşamsal faaliyetlerin gerçekleşmesini kolaylaştırır."},{"id":38,"test":2,"type":"Mantık","q":"Bir bitkinin sonbaharda sararan yapraklarında hangi değişimin gerçekleştiği söylenebilir?","options":["Kloroplastların yeşil rengini kaybedip faaliyetinin azalması","Sentrozomların hızla çoğalması","Hücre duvarının tamamen erimesi","Hücrelerin yuvarlak şekil alması"],"ans":0,"exp":"Sonbaharda klorofil miktarı azalır ve yeşil renk giderek kaybolur. Yaprakta bulunan sarı ve turuncu pigmentler daha görünür hâle geldiği için yaprak sararır."},{"id":39,"test":2,"type":"Analoji","q":"Hücre içindeki endoplazmik retikulum ağı, büyük bir şehirdeki hangi altyapı sistemine en çok benzer?","options":["Yollar ve metro hatları","Şehir surları","Elektrik üretim barajı","Çöp toplama merkezi"],"ans":0,"exp":"Endoplazmik retikulum hücre içinde madde taşınmasını ve iletimini sağladığı için şehirdeki yollara ve metro hatlarına benzer."},{"id":40,"test":2,"type":"Mantık","q":"Bilinmeyen bir Z hücresinin bitki mi yoksa hayvan hücresi mi olduğunu anlamak isteyen bir öğrenci, aşağıdaki yapılardan hangisinin varlığını tespit ederse kesin sonuca ulaşamaz?","options":["Hücre duvarı","Kloroplast","Mitokondri","Sentrozom"],"ans":2,"exp":"Mitokondri hem bitki hem de hayvan hücrelerinde ortak olarak bulunur; bu nedenle sadece mitokondriye bakarak hücrenin türüne kesin karar verilemez."}];
+const LETTERS = ["A", "B", "C", "D"];
+
+let activeTestNum = 1;
+let currentQuestions = [];
+let userAnswers = [];
+let currentIndex = 0;
+let timerInterval = null;
+let remainingSeconds = 1200;
+let isFinished = false;
+
+function startTest(testNum) {
+  activeTestNum = testNum;
+  currentQuestions = ALL_QUESTIONS.filter(q => q.test === testNum);
+  userAnswers = new Array(currentQuestions.length).fill(null);
+  currentIndex = 0;
+  isFinished = false;
+
+  const mins = parseInt(document.getElementById("duration-select").value, 10) || 20;
+  remainingSeconds = mins * 60;
+
+  document.getElementById("menu-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  document.getElementById("test-title").textContent = "Test " + testNum + (testNum === 1 ? " (1-20)" : " (21-40)");
+
+  renderDots();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (isFinished) {
+      clearInterval(timerInterval);
+      return;
+    }
+    remainingSeconds--;
+    updateTimerDisplay();
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      finishTest(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(Math.max(0, remainingSeconds) / 60);
+  const s = Math.max(0, remainingSeconds) % 60;
+  const el = document.getElementById("timer-display");
+  el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  if (remainingSeconds <= 60) {
+    el.classList.add("timer-low");
+  } else {
+    el.classList.remove("timer-low");
+  }
+}
+
+function renderDots() {
+  const container = document.getElementById("q-dots");
+  container.innerHTML = "";
+  currentQuestions.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "dot";
+    btn.textContent = q.id;
+    if (idx === currentIndex) btn.classList.add("active");
+    if (userAnswers[idx] !== null) {
+      if (userAnswers[idx] === q.ans) btn.classList.add("done-ok");
+      else btn.classList.add("done-err");
+    }
+    btn.onclick = () => {
+      currentIndex = idx;
+      renderQuestion();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = currentQuestions[currentIndex];
+  const chosen = userAnswers[currentIndex];
+
+  document.getElementById("progress-text").textContent = "Soru: " + (currentIndex + 1) + " / " + currentQuestions.length;
+  document.getElementById("q-number").textContent = "Soru " + q.id;
+  document.getElementById("q-type").textContent = q.type;
+  document.getElementById("q-visual").innerHTML = q.svg ? q.svg : "";
+  document.getElementById("q-text").textContent = q.q;
+
+  const optsContainer = document.getElementById("options-container");
+  optsContainer.innerHTML = "";
+
+  q.options.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.innerHTML = '<span class="opt-letter"></span><span></span>';
+    btn.children[0].textContent = LETTERS[idx];
+    btn.children[1].textContent = optText;
+
+    if (chosen !== null || isFinished) {
+      btn.disabled = true;
+      if (idx === q.ans) {
+        btn.classList.add("opt-correct");
+      } else if (idx === chosen && chosen !== q.ans) {
+        btn.classList.add("opt-wrong");
+      }
+    } else {
+      btn.onclick = () => selectOption(idx);
+    }
+    optsContainer.appendChild(btn);
+  });
+
+  const expBox = document.getElementById("exp-box");
+  if (chosen !== null || isFinished) {
+    expBox.style.display = "block";
+    if (chosen === q.ans) {
+      expBox.className = "exp-box exp-ok";
+      expBox.innerHTML = "<strong>Doğru!</strong> " + q.exp;
+    } else if (chosen === null) {
+      expBox.className = "exp-box exp-err";
+      expBox.innerHTML = "<strong>Boş Bırakıldı (Doğru Cevap: " + LETTERS[q.ans] + ").</strong> " + q.exp;
+    } else {
+      expBox.className = "exp-box exp-err";
+      expBox.innerHTML = "<strong>Yanlış (Doğru Cevap: " + LETTERS[q.ans] + ").</strong> " + q.exp;
+    }
+  } else {
+    expBox.style.display = "none";
+  }
+
+  document.getElementById("prev-btn").disabled = currentIndex === 0;
+  const nextBtn = document.getElementById("next-btn");
+  if (currentIndex === currentQuestions.length - 1) {
+    nextBtn.textContent = isFinished ? "Sonuçlara Dön" : "Testi Bitir ✓";
+    nextBtn.onclick = () => finishTest(false);
+  } else {
+    nextBtn.textContent = "Sonraki →";
+    nextBtn.onclick = () => changeQuestion(1);
+  }
+
+  renderDots();
+}
+
+function selectOption(idx) {
+  if (userAnswers[currentIndex] !== null || isFinished) return;
+  userAnswers[currentIndex] = idx;
+  renderQuestion();
+}
+
+function changeQuestion(delta) {
+  const next = currentIndex + delta;
+  if (next >= 0 && next < currentQuestions.length) {
+    currentIndex = next;
+    renderQuestion();
+  }
+}
+
+function finishTest(timeUp) {
+  if (isFinished) return;
+  if (!timeUp) {
+    const unanswered = userAnswers.filter(answer => answer === null).length;
+    const message = unanswered > 0
+      ? `Henüz ${unanswered} boş sorunuz var. Testi yine de bitirmek istiyor musunuz?`
+      : 'Testi bitirmek istediğinize emin misiniz?';
+    if (!window.confirm(message)) return;
+  }
+  isFinished = true;
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  let wrong = 0;
+  let empty = 0;
+
+  currentQuestions.forEach((q, idx) => {
+    if (userAnswers[idx] === null) empty++;
+    else if (userAnswers[idx] === q.ans) correct++;
+    else wrong++;
+  });
+
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+
+  document.getElementById("result-title").textContent = timeUp ? "Süre Doldu!" : ("Test " + activeTestNum + " Tamamlandı!");
+  document.getElementById("result-subtitle").textContent = "Toplam " + currentQuestions.length + " sorudan " + correct + " doğru yaptınız (Puan: " + (correct * 5) + " / 100).";
+  document.getElementById("stat-correct").textContent = correct;
+  document.getElementById("stat-wrong").textContent = wrong;
+  document.getElementById("stat-empty").textContent = empty;
+
+  const otherNum = activeTestNum === 1 ? 2 : 1;
+  document.getElementById("other-test-btn").textContent = "Test " + otherNum + "'ye Geç";
+}
+
+function reviewTest() {
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  currentIndex = 0;
+  renderQuestion();
+}
+
+function switchOtherTest() {
+  startTest(activeTestNum === 1 ? 2 : 1);
+}
+
+function goMenu() {
+  clearInterval(timerInterval);
+  isFinished = true;
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("menu-screen").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
